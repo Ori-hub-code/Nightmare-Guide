@@ -52,10 +52,7 @@ public class Door : MonoBehaviour
         // 문 닫기
         if (doorState)
         {
-            if (this.gameObject.name.Contains("Janitor's office")
-                || this.gameObject.name.Contains("Lounge Door")
-                || this.gameObject.name.Contains("LockerRoomDoor(Left)")
-                || this.gameObject.name.Contains("Ethan's Hospital Room Door"))
+            if (this.gameObject.name.Contains("Active Door"))
             { endRotation = Quaternion.Euler(0, startRotation.eulerAngles.y - 90, 0); }
             else { endRotation = Quaternion.Euler(0, startRotation.eulerAngles.y + 90, 0); }
             doorState = false;
@@ -64,10 +61,7 @@ public class Door : MonoBehaviour
         }
         else // 문 열기
         {
-            if (this.gameObject.name.Contains("Janitor's office")
-                || this.gameObject.name.Contains("Lounge Door")
-                || this.gameObject.name.Contains("LockerRoomDoor(Left)")
-                || this.gameObject.name.Contains("Ethan's Hospital Room Door"))
+            if (this.gameObject.name.Contains("Active Door"))
             { endRotation = Quaternion.Euler(0, startRotation.eulerAngles.y + 90, 0); }
             else { endRotation = Quaternion.Euler(0, startRotation.eulerAngles.y - 90, 0); }
             doorState = true;

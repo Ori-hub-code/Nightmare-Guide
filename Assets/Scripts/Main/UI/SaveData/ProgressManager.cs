@@ -22,37 +22,41 @@ public class ProgressManager : MonoBehaviour
 
     public enum ActionType
     {
-        // 진행 순서대로 입력 (진행 분기점 -> 연속되는 동작의 끝을 기준)
-        StartNewDay,
-        FirstMeetMichael,
-        FirstMeetJames,
-        TalkWithEthanMom,
-        EnteredSchool,
-        FirstMeetEthan,
-        GetFlashlight,
-        GetJanitorsOfficeKey,
-        EnteredControlRoom,
-        GetLockerKey,
-        FirstMeetMonster,
-        UseLockerKey,
-        GetOutOfLocker,
-        LeaveEthan,
-        EnterPortalRoom,
-        GetDavidCellPhone,
-        EnteredBackRoom,
-        ClearBackRoom,
-        OutOfBackRoom,
-        EnteredEthanHouse,
-        GetEthanCellPhone,
-        ClearLockerRoom,
-        StartFinalChase,
-        FinishFinalChase,
-        EnterLastLounge,
-        TalkWarmlyToEthan,
-        BackToHospital,
-        FinishFirstWork,
-        FirstMeetAlex,
-        CompleteFirstDay
+        // 진행 분기점 -> 연속되는 동작의 끝을 기준
+        // [주의] 세이브 파일에는 이름이 아니라 숫자 값이 저장됨.
+        //        - 기존 항목의 숫자는 절대 바꾸지 말 것 (순서 변경/중간 삽입 금지)
+        //        - 새 항목은 진행 순서와 상관없이 맨 뒤에 다음 숫자로 추가
+        //        - 삭제할 항목은 지우지 말고 [Obsolete] 처리 (숫자 재사용 금지)
+        StartNewDay = 0,
+        FirstMeetMichael = 1,
+        FirstMeetJames = 2,
+        TalkWithEthanMom = 3,
+        EnteredSchool = 4,
+        FirstMeetEthan = 5,
+        GetFlashlight = 6,
+        GetJanitorsOfficeKey = 7,
+        EnteredControlRoom = 8,
+        GetLockerKey = 9,
+        FirstMeetMonster = 10,
+        UseLockerKey = 11,
+        GetOutOfLocker = 12,
+        LeaveEthan = 13,
+        EnterPortalRoom = 14,
+        GetDavidCellPhone = 15,
+        EnteredBackRoom = 16,
+        ClearBackRoom = 17,
+        OutOfBackRoom = 18,
+        EnteredEthanHouse = 19,
+        GetEthanCellPhone = 20,
+        ClearLockerRoom = 21,
+        StartFinalChase = 22,
+        FinishFinalChase = 23,
+        EnterLastLounge = 24,
+        TalkWarmlyToEthan = 25,
+        BackToHospital = 26,
+        FinishFirstWork = 27,
+        FirstMeetAlex = 28,
+        CompleteFirstDay = 29,
     }
 
     void Awake()
@@ -70,25 +74,22 @@ public class ProgressManager : MonoBehaviour
     }
 
     // Action 저장값 초기화 함수
+    // 완료 목록에 없는 Action은 미완료로 간주하므로, 새 게임 기본값은 빈 목록
     void InitAllActions()
     {
-        defaultData.actionStatuses = new List<ActionStatus>();
-
-        foreach (ActionType type in Enum.GetValues(typeof(ActionType)))
-        {
-            defaultData.actionStatuses.Add(new ActionStatus { actionType = type, isCompleted = false });
-        }
+        defaultData.SetCompletedActions(null);
     }
 
     // Action 이 실행되었는 지 안되었는 지 확인하는 함수
     public bool IsActionCompleted(ActionType type)
     {
-        return progressData.actionStatuses.Find(a => a.actionType == type).isCompleted;
+        return progressData.IsActionCompleted(type);
     }
 
+    // Action 완료를 저장하는 함수
     public void CompletedAction(ActionType type)
     {
-        progressData.actionStatuses.Find(a => a.actionType == type).isCompleted = true;
+        progressData.CompleteAction(type);
     }
 
     /// <summary>
@@ -129,7 +130,7 @@ public class ProgressManager : MonoBehaviour
             progressData.newGame = defaultData.newGame;
             progressData.scene = defaultData.scene;
             progressData.storyProgress = defaultData.storyProgress;
-            DeepCopy(defaultData.actionStatuses); // 액션 상태
+            progressData.SetCompletedActions(defaultData.completedActions); // 액션 상태
             progressData.playerPosition = defaultData.playerPosition;
             progressData.playerEulerAngles = defaultData.playerEulerAngles;
             progressData.sanchi = defaultData.sanchi;
@@ -202,16 +203,6 @@ public class ProgressManager : MonoBehaviour
         foreach (var data in list)
         {
             progressData.phoneDatas.Add(new SavePhoneData { name = data.name, hasPhone = false, isUnlocked = false }) ;
-        }
-    }
-
-    public void DeepCopy(List<ActionStatus> list)
-    {
-        progressData.actionStatuses = new List<ActionStatus>();
-
-        foreach(var data in list)
-        {
-            progressData.actionStatuses.Add(new ActionStatus { actionType = data.actionType, isCompleted = data.isCompleted });
         }
     }
 
@@ -315,6 +306,7 @@ public class PlayerTr
     public Vector3 rt;
 }
 
+// 구버전 세이브(save.json) 호환용. 로드 시 completedActions 로 변환할 때만 사용
 [System.Serializable]
 public class ActionStatus
 {

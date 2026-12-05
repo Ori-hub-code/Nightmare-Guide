@@ -7,8 +7,7 @@ using static UnityEngine.Rendering.DebugUI;
 public class StoryTrigger : MonoBehaviour
 {
     [SerializeField] string story;
-    [SerializeField] enum progress { 
-    }
+    
 
     public void PrintDialogue(string chapter)
     {

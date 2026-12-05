@@ -97,7 +97,7 @@ public class RightPortal : MonoBehaviour
             Rigidbody rb = player.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.velocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
             }
             if (succeesPortal && !lastportal) // 성공 포탈인 경우
             {

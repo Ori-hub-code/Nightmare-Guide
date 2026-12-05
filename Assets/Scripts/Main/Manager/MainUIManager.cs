@@ -84,7 +84,7 @@ public class MainUIManager : UIUtility
         {
             if (SoundManager.instance != null) { SoundManager.instance.PlayBGM(SoundManager.instance.hospitalSound); }
             
-            Debug.Log(SliderController.instance.bgmMaxVolume);
+           // Debug.Log(SliderController.instance.bgmMaxVolume);
         }
         else if (SceneManager.GetActiveScene().name == "School_Scene")
         {

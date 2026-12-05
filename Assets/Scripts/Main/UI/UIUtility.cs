@@ -457,7 +457,7 @@ public class UIUtility : MonoBehaviour
         if (ProgressManager.Instance == null)
             return false;
 
-        return ProgressManager.Instance.progressData.actionStatuses.Find(a => a.actionType == type).isCompleted;
+        return ProgressManager.Instance.progressData.IsActionCompleted(type);
     }
 
     public void CompletedAction(ProgressManager.ActionType type)
@@ -465,6 +465,6 @@ public class UIUtility : MonoBehaviour
         if (ProgressManager.Instance == null)
             return;
 
-        ProgressManager.Instance.progressData.actionStatuses.Find(a => a.actionType == type).isCompleted = true;
+        ProgressManager.Instance.progressData.CompleteAction(type);
     }
 }

@@ -10,6 +10,7 @@ public class TimeLineManager : MonoBehaviour
 
     public List<PlayableAsset> playableAssets;
     public PlayableDirector director;
+    ProgressManager progressManager;
 
     private void Awake()
     {
@@ -27,14 +28,18 @@ public class TimeLineManager : MonoBehaviour
     private void Start()
     {
         // defaultData 의 timelineWatched 초기화
-        ProgressManager.Instance.defaultData.timelineWatchedList = new List<TimelineEntry>();
-
-        if (playableAssets.Count == 0)
-            return;
-
-        foreach (PlayableAsset playableAsset in playableAssets)
+        if(ProgressManager.Instance != null)
         {
-            ProgressManager.Instance.defaultData.timelineWatchedList.Add(new TimelineEntry { key = playableAsset.name, value = false});
+            progressManager = ProgressManager.Instance;
+            progressManager.defaultData.timelineWatchedList = new List<TimelineEntry>();
+
+            if (playableAssets.Count == 0)
+                return;
+
+            foreach (PlayableAsset playableAsset in playableAssets)
+            {
+                progressManager.defaultData.timelineWatchedList.Add(new TimelineEntry { key = playableAsset.name, value = false });
+            }
         }
     }
     public void PauseTimeline()
