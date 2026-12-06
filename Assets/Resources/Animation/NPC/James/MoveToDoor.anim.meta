@@ -1,10 +1,8 @@
 fileFormatVersion: 2
-guid: 48927b5c49f67664192012ce07c7ee76
-labels:
-- UMotion Project
+guid: f8715df67e39bc2448ee86a1cbe2f0bc
 NativeFormatImporter:
   externalObjects: {}
-  mainObjectFileID: 11400000
+  mainObjectFileID: 7400000
   userData: 
   assetBundleName: 
   assetBundleVariant: 

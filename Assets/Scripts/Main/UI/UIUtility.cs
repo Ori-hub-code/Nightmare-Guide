@@ -352,7 +352,7 @@ public class UIUtility : MonoBehaviour
         // 에임 UI 활성화
         aimUI.SetActive(true);
 
-        // StartPlayerController();
+        StartPlayerController();
     }
 
     public void EnableCollider(Collider col)

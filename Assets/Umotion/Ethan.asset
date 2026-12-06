@@ -260,9 +260,9 @@ MonoBehaviour:
       valueInternal: 0
     LocalPositionChannelList:
     - CurrentValue:
-        valueInternal: 0.03
+        valueInternal: -300
       ReferencePoseValue:
-        valueInternal: 0.03
+        valueInternal: -300
       PoseValueList: []
       ChannelPerClipList:
       - LayerList:
@@ -271,12 +271,12 @@ MonoBehaviour:
           newKeyListSerialized: 00000000
       - LayerList:
         - CurrentOriginalValue:
-            valueInternal: 0.03
+            valueInternal: -300
           newKeyListSerialized: 00000000
     - CurrentValue:
-        valueInternal: 0
+        valueInternal: 23.5
       ReferencePoseValue:
-        valueInternal: 0
+        valueInternal: 23.5
       PoseValueList: []
       ChannelPerClipList:
       - LayerList:
@@ -285,12 +285,12 @@ MonoBehaviour:
           newKeyListSerialized: 00000000
       - LayerList:
         - CurrentOriginalValue:
-            valueInternal: 0
+            valueInternal: 23.5
           newKeyListSerialized: 00000000
     - CurrentValue:
-        valueInternal: -0.64
+        valueInternal: -688
       ReferencePoseValue:
-        valueInternal: -0.64
+        valueInternal: -688
       PoseValueList: []
       ChannelPerClipList:
       - LayerList:
@@ -299,7 +299,7 @@ MonoBehaviour:
           newKeyListSerialized: 00000000
       - LayerList:
         - CurrentOriginalValue:
-            valueInternal: -0.64
+            valueInternal: -688
           newKeyListSerialized: 00000000
     LocalRotationSelected:
       valueInternal: 0
@@ -322,9 +322,9 @@ MonoBehaviour:
             valueInternal: 0
           newKeyListSerialized: 00000000
     - CurrentValue:
-        valueInternal: -0.99957055
+        valueInternal: 0.70710677
       ReferencePoseValue:
-        valueInternal: -0.99957055
+        valueInternal: 0.70710677
       PoseValueList: []
       ChannelPerClipList:
       - LayerList:
@@ -333,7 +333,7 @@ MonoBehaviour:
           newKeyListSerialized: 00000000
       - LayerList:
         - CurrentOriginalValue:
-            valueInternal: -0.99957055
+            valueInternal: 0.70710677
           newKeyListSerialized: 00000000
     - CurrentValue:
         valueInternal: 0
@@ -350,9 +350,9 @@ MonoBehaviour:
             valueInternal: 0
           newKeyListSerialized: 00000000
     - CurrentValue:
-        valueInternal: -0.02930597
+        valueInternal: 0.70710677
       ReferencePoseValue:
-        valueInternal: -0.02930597
+        valueInternal: 0.70710677
       PoseValueList: []
       ChannelPerClipList:
       - LayerList:
@@ -361,7 +361,7 @@ MonoBehaviour:
           newKeyListSerialized: 00000000
       - LayerList:
         - CurrentOriginalValue:
-            valueInternal: -0.02930597
+            valueInternal: 0.70710677
           newKeyListSerialized: 00000000
     - CurrentValue:
         valueInternal: 0
@@ -16531,7 +16531,7 @@ MonoBehaviour:
       StartFrame:
         valueInternal: 0
       EndFrame:
-        valueInternal: 0
+        valueInternal: 600
       Speed:
         valueInternal: 1
       Loop:

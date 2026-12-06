@@ -164,6 +164,10 @@ public class MainUIManager : UIUtility
                 if (playableDirector != null && playableDirector.state == PlayState.Paused && playableDirector.playableAsset != null)
                 {
                     playableDirector.Play();
+
+                    // 플레이어 움직임 멈춤
+                    PlayerController.instance.Close_PlayerController();
+                    Camera_Rt.instance.Close_Camera();
                 }
             }
         }

@@ -36,6 +36,11 @@ public class CSVRoad_Story : MonoBehaviour
 
     public NarrationManager narrationManager;
 
+    [Header("Voice")]
+    [SerializeField] private AudioSource voiceSource;
+    [SerializeField] private float voicePadding = 0.3f; // 음성 종료 후 다음 대사까지 여유시간
+    [SerializeField] private float defaultTime = 2f; // Time, Voice 모두 없을 때 기본 대기시간
+
     void Awake()
     {
         data = CSVReader.Read("Story/" + go_Story);
@@ -145,24 +150,15 @@ public class CSVRoad_Story : MonoBehaviour
             }
 
 
-            if (string.IsNullOrWhiteSpace(data[i]["Time"].ToString()))
+            // 대사별 대기시간 (보이스가 있으면 음성 길이 기준)
+            float waitTime = GetDialogueTime(i, out AudioClip clip);
+            if (clip != null && voiceSource != null)
             {
-                // Time이 null, 빈칸, 공백 등일 경우
-                yield return new WaitForSeconds(2f);
+                voiceSource.Stop();
+                voiceSource.clip = clip;
+                voiceSource.Play();
             }
-            else
-            {
-                // 숫자 값이 존재할 경우
-                if (float.TryParse(data[i]["Time"].ToString(), out float dialogueTime))
-                {
-                    yield return new WaitForSeconds(dialogueTime);
-                }
-                else
-                {
-                    Debug.LogWarning($"Time 값이 유효하지 않습니다: {data[i]["Time"]}");
-                    yield return new WaitForSeconds(2f); // 기본 대기
-                }
-            }
+            yield return new WaitForSeconds(waitTime);
 
             progress = i + 1;
 
@@ -275,6 +271,38 @@ public class CSVRoad_Story : MonoBehaviour
                 break;
             }
         }
+    }
+
+    // 대사별 대기시간 계산
+    // - Voice 있음: max(음성 길이 + 여유시간, Time) / Time 없으면 음성 길이 + 여유시간
+    // - Voice 없음: Time, 없으면 defaultTime
+    private float GetDialogueTime(int i, out AudioClip clip)
+    {
+        clip = null;
+        string locale = LocalizationSettings.SelectedLocale.Identifier.Code;
+
+        if (data[i].TryGetValue("Voice", out object v) && v != null && !string.IsNullOrWhiteSpace(v.ToString()))
+        {
+            string voicePath = $"Voice/{locale}/{v.ToString().Trim()}";
+            clip = Resources.Load<AudioClip>(voicePath);
+            if (clip == null) Debug.LogWarning($"보이스 파일을 찾을 수 없습니다: {voicePath}");
+        }
+
+        float csvTime = defaultTime;
+        bool hasTime = false;
+        if (data[i].TryGetValue("Time", out object t) && t != null && !string.IsNullOrWhiteSpace(t.ToString()))
+        {
+            if (float.TryParse(t.ToString(), out float parsed)) { csvTime = parsed; hasTime = true; }
+            else Debug.LogWarning($"Time 값이 유효하지 않습니다: {t}");
+        }
+
+        if (clip != null)
+        {
+            float voiceTime = clip.length + voicePadding;
+            return hasTime ? Mathf.Max(voiceTime, csvTime) : voiceTime;
+        }
+
+        return csvTime;
     }
 
     private string FormatDialogue(string text)

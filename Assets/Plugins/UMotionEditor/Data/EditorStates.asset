@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GeneralStates:
     LoadedProjectGUID:
-      valueInternal: aecefdbfbb3993e4b82672201be4a76b
+      valueInternal: 1625a370169e88b419597bf98727e396
     RecentlyOpenedProjectPath:
       valueInternal: Assets\Umotion
     RecentlyOpenedProjectGUIDsList:
+    - valueInternal: 1625a370169e88b419597bf98727e396
+    - valueInternal: 555d4eb33074e68448d6ea9844afee18
     - valueInternal: aecefdbfbb3993e4b82672201be4a76b
     - valueInternal: 9259340d794644b49bbde5cd7c57ba07
     - valueInternal: 4eabd84d1035d2f4a83089f4a84ed312
-    - valueInternal: 555d4eb33074e68448d6ea9844afee18
     - valueInternal: 141d9601c750644468840c787d5f217b
     - valueInternal: a07615d177a963a4fa06b43afd8ef38e
     - valueInternal: 30b503dd63b81f141ae35d65dc810754
